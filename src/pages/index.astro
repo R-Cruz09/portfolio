@@ -1,11 +1,132 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const projects = [
+  {
+    year: "2026",
+    name: "ModbusGuard (ICS Attack Detector)",
+    summary: 
+	  "Lightweight passive Python/Scapy IDS for Modbus TCP & Schneider UMAS traffic. Uses TCP stream reassembly and RAP address normalization to catch DEFRAN, RAP, and BuffWarp PLC attacks.",
+    stack: ["Python", "Scapy", "Modbus TCP", "UMAS", "ICS Security"],
+    link: "https://github.com/R-Cruz09/ModbusGuard",
+  },
+  {
+    year: "2026",
+    name: "White Buffalo Healing Arts",
+    summary:
+      "Website for a local massage therapy practice in Harrisonburg, VA, built and maintained with custom HTML/CSS and animated UI elements.",
+    stack: ["HTML", "CSS"],
+    link: "https://whitebuffalohealingarts.com/",
+  },
+  {
+    year: "2026",
+    name: "Super-Dukio",
+    summary: "Collaborated within a 5-person Agile team to develop a game application in JavaScript. Utilized weekly Scrum sprints and CI/CD pipelines via GitHub.",
+    stack: ["JavaScript", "p5.js"],
+    link: "https://superdukio.netlify.app",
+  },
+];
+
+const interests = [
+  { label: "Side Quest", detail: "Learning how to surf" },
+  { label: "Offline", detail: "Run, Yoga, Gym" },
+  { label: "Currently Watching", detail: "Black Clover" },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Rogelio Cruz — CS Portfolio">
+  <!-- Top Bar -->
+  <header class="flex items-center justify-between border-b border-grid px-6 py-4 font-mono text-xs uppercase tracking-wider text-muted">
+    <span class="font-medium text-ink">Rogelio Cruz // CS</span>
+    <nav class="flex gap-6">
+      <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+      <a href="#interests" class="hover:text-accent transition-colors">Interests</a>
+      <a href="https://github.com/R-Cruz09" target="_blank" class="hover:text-accent transition-colors">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <!-- Compact Intro (Keeps Projects Above the Fold) -->
+  <section class="grid border-b border-grid md:grid-cols-12">
+    <div class="p-6 md:col-span-8 md:border-r md:border-grid md:p-10">
+      <p class="font-mono text-xs uppercase tracking-widest text-accent">00 / Introduction</p>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+        Computer Science student focused on Cybersecurity, Network Security, and Systems Programming.
+      </h1>
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-muted">
+        Senior at James Madison University.
+		Currently seeking entry-level cybersecurity and software engineering roles beginning in May 2027.
+      </p>
+    </div>
+
+    <div class="flex flex-col justify-between gap-4 border-t border-grid p-6 font-mono text-xs md:col-span-4 md:border-t-0 md:p-10">
+      <div>
+        <span class="text-muted block uppercase">Status</span>
+        <span class="mt-1 inline-flex items-center gap-2 text-ink">
+          <span class="h-2 w-2 rounded-full bg-accent"></span>
+          Open to Jobs and Internships
+        </span>
+      </div>
+      <div>
+        <span class="text-muted block uppercase">Location</span>
+        <span class="mt-1 block text-ink">Harrisonburg, Virginia, USA</span>
+      </div>
+      <div class="flex gap-4 pt-2">
+        <a href="mailto:rogelio.cruz369@gmail.com" class="underline decoration-grid underline-offset-4 hover:decoration-accent">Email</a>
+        <a href="/resume.pdf" target="_blank" class="underline decoration-grid underline-offset-4 hover:decoration-accent">Resume</a>
+        <a href="https://linkedin.com/in/rogeliocruz9" target="_blank" class="underline decoration-grid underline-offset-4 hover:decoration-accent">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Index -->
+  <section id="projects" class="border-b border-grid">
+    <div class="border-b border-grid px-6 py-3 font-mono text-xs uppercase tracking-widest text-muted">
+      01 / Selected Projects
+    </div>
+
+    <div class="divide-y divide-grid">
+      {projects.map((project) => (
+        <a
+          href={project.link}
+          target="_blank"
+          class="group grid grid-cols-1 gap-3 px-6 py-6 transition-colors hover:bg-white md:grid-cols-12 md:items-baseline"
+        >
+          <span class="font-mono text-xs text-muted md:col-span-1">{project.year}</span>
+          <h2 class="text-lg font-medium group-hover:text-accent transition-colors md:col-span-3">
+            {project.name} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+          </h2>
+          <p class="text-sm text-muted md:col-span-5">{project.summary}</p>
+          <div class="flex flex-wrap gap-1.5 md:col-span-3 md:justify-end">
+            {project.stack.map((tech) => (
+              <span class="border border-grid px-2 py-0.5 font-mono text-[11px] text-muted">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Personal Interests / Side Quests -->
+  <section id="interests" class="border-b border-grid">
+    <div class="border-b border-grid px-6 py-3 font-mono text-xs uppercase tracking-widest text-muted">
+      02 / Interests &amp; Hobbies
+    </div>
+
+    <div class="grid divide-y divide-grid md:grid-cols-3 md:divide-x md:divide-y-0">
+      {interests.map((item) => (
+        <div class="p-6">
+          <span class="font-mono text-xs uppercase tracking-wider text-accent">{item.label}</span>
+          <p class="mt-2 text-sm leading-relaxed text-ink">{item.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="flex flex-col justify-between gap-2 px-6 py-6 font-mono text-xs text-muted sm:flex-row">
+    <span>© 2027 Rogelio Cruz</span>
+    <span>Built with Astro &amp; Tailwind CSS</span>
+  </footer>
 </Layout>
